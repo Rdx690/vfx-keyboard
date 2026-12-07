@@ -26,6 +26,21 @@ async function startServer() {
     res.json({ ok: true, timestamp: Date.now() });
   });
 
+  app.get("/api/app/update", (_req, res) => {
+    res.json({
+      latestVersion: "1.1.0",
+      releasedAt: "2026-12-04",
+      title: "New motion controls",
+      summary: "Dial in the energy of every keypress with a softer, calmer motion preset.",
+      notes: [
+        "Soft motion is now available in every theme",
+        "Rose Static joins the theme gallery",
+        "Faster favorite syncing on launch",
+      ],
+      kind: "app",
+    });
+  });
+
   app.use(
     "/api/trpc",
     createExpressMiddleware({
